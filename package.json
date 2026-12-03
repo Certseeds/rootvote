@@ -1,6 +1,6 @@
 {
     "name": "@nanoseeds/rootvote",
-    "version": "20261126.1",
+    "version": "202611.26.1",
     "description": "rootvote: a cli tool to remove the https certs in Ur windows device",
     "type": "module",
     "keywords": [
