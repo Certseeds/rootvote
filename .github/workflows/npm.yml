@@ -1,0 +1,48 @@
+name: npm
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  # 发布走 npm Trusted Publishing(OIDC),并向 npm 提交 provenance。
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: certseeds/common-actions/actions/checkout@v1
+      - uses: certseeds/common-actions/actions/setup-nodejs@v1
+      - run: mkdir -p "$(pnpm store path --silent)"
+      - uses: certseeds/common-actions/actions/setup-go@v1
+        with:
+          go-version: "1.27.x"
+          cache-dependency-path: go.sum
+
+      - name: Read package version
+        id: version
+        run: |
+          version="$(node -p 'require("./package.json").version')"
+          test -n "$version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "publishing @nanoseeds/rootvote@$version"
+
+      - run: sudo apt-get update && sudo apt-get install -y libnss3-tools
+      - run: make deps
+
+      - run: make test
+      - run: make test-chromium
+      - run: sudo env "PATH=$PATH" "HOME=$HOME" GOCACHE=/tmp/rootvote-gocache ROOTVOTE_INTEGRATION=1 make test-debian
+
+      - run: go vet ./...
+
+      - run: make dist
+
+      - name: npm publish
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          test -f "dist/nanoseeds-rootvote-${VERSION}.tgz"
+          npm publish "dist/nanoseeds-rootvote-${VERSION}.tgz" \
+            --provenance --access public

@@ -4,7 +4,7 @@ License: AGPL-3.0-or-later
 
 This product includes data from the Common CA Database (CCADB):
   https://github.com/crtsh/ccadb_data
-  Version: v1.20261023.91613
+  Version: v1.20261126.44611
   License: GPL-3.0
 
 This product includes NSS command-line tools:

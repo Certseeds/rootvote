@@ -1,13 +1,47 @@
 {
-  "name": "rootvote",
-  "version": "0.1.1",
-  "description": "rootvote: a cli tool to remove the https certs in Ur windows device",
-  "type": "module",
-  "private": true,
-  "keywords": [],
-  "author": "Certseeds",
-  "license": "AGPL-3.0-or-later",
-  "dependencies": {
-    "@anthropic-ai/claude-code": "^2.1.302"
-  }
+    "name": "@nanoseeds/rootvote",
+    "version": "20261126.1",
+    "description": "rootvote: a cli tool to remove the https certs in Ur windows device",
+    "type": "module",
+    "keywords": [
+        "linux",
+        "windows",
+        "certificate",
+        "cli"
+    ],
+    "author": {
+        "name": "nanoseeds",
+        "email": "openpgp@mail.certseeds.com",
+        "url": "https://github.com/Certseeds/"
+    },
+    "license": "AGPL-3.0-or-later",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Certseeds/rootvote.git"
+    },
+    "bin": {
+        "rootvote-win": "dist/rootvote.exe",
+        "rootvote-linux": "dist/rootvote-linux"
+    },
+    "files": [
+        "dist/rootvote.exe",
+        "dist/rootvote-linux",
+        "dist/tools/nss/**",
+        "dist/blacklist/",
+        "LICENSE_AGPL_V3_0.md",
+        "/NOTICE"
+    ],
+    "os": [
+        "win32",
+        "linux"
+    ],
+    "cpu": [
+        "x64"
+    ],
+    "publishConfig": {
+        "access": "public"
+    },
+    "devDependencies": {
+        "@anthropic-ai/claude-code": "^2.1.302"
+    }
 }

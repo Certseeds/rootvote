@@ -13,9 +13,15 @@
 | Windows | `system,firefox,thunderbird` |
 | Linux | `firefox,thunderbird,chromium` |
 
-Linux 上 `chromium` 指向 `~/.pki/nssdb`;Chrome/Chromium 共用该 NSS 库。Windows 上 Chromium 走系统证书存储,`chromium` target 会被跳过。
+> Linux 还支持 system, 不过需要root权限.
 
-`system` 在 Windows 上写入 `Disallowed` 证书存储。`firefox` / `thunderbird` 通过 NSS `certutil` 修改各 profile 的 `cert9.db`。
+Linux 上 `chromium` 指向 `~/.pki/nssdb`; Chrome/Chromium 共用该 NSS 库。
+
+Windows 上
+
++ Chromium 走系统证书存储,`chromium` target 会被跳过。
++ `system` 在 Windows 上写入 `Disallowed` 证书存储。
++ `firefox` / `thunderbird` 通过 NSS `certutil` 修改各 profile 的 `cert9.db`。
 
 自定义 profile:
 
@@ -53,6 +59,10 @@ sudo rootvote status
 sudo rootvote undo --scope machine --all
 ```
 
-系统层通过 `/etc/ca-certificates.conf` 中的 `!` 前缀禁用证书,并执行 `update-ca-certificates --fresh`。rootvote 在 `/var/lib/rootvote/blocked.json` 记录每次操作;本地证书(位于 `/usr/local/share/ca-certificates`)会被移到 `/var/lib/rootvote/backup/`,撤销时恢复。
+系统层通过 `/etc/ca-certificates.conf` 中的 `!` 前缀禁用证书,并执行 `update-ca-certificates --fresh`。
+
+rootvote 在 `/var/lib/rootvote/blocked.json` 记录每次操作
+
+本地证书(位于 `/usr/local/share/ca-certificates`) 会被移到 `/var/lib/rootvote/backup/`,撤销时恢复。
 
 > `/var/lib/rootvote/` 是系统层撤销的唯一依据。丢失该目录后无法自动恢复原状态,请把它纳入备份。其他发行版的系统信任库暂不支持。
