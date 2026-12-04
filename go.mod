@@ -4,7 +4,7 @@ go 1.27.4
 
 require (
 	github.com/charmbracelet/huh v1.0.1
-	github.com/crtsh/ccadb_data v1.20261126.44611
+	github.com/crtsh/ccadb_data v1.20261204.70607
 	github.com/klauspost/compress v1.20.5
 	github.com/spf13/cobra v1.10.2
 )
