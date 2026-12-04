@@ -44,5 +44,5 @@ jobs:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
           test -f "dist/nanoseeds-rootvote-${VERSION}.tgz"
-          npm publish "dist/nanoseeds-rootvote-${VERSION}.tgz" \
+          npm publish "./dist/nanoseeds-rootvote-${VERSION}.tgz" \
             --provenance --access public
